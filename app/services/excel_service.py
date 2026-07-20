@@ -101,15 +101,6 @@ TEXT_FIELDS = {
     "notlar_link",
 }
 
-DEFAULT_RESPONSIBLES = [
-    "AHMET YILMAZ",
-    "MEHMET DEMİR",
-    "AYŞE KAYA",
-    "ALİ ÖZTÜRK",
-    "VELİ ŞAHİN",
-    "CAN ÇELİK",
-]
-
 PRIORITY_COLORS = {
     Priority.DUSUK.value: ("C6EFCE", "006100"),
     Priority.ORTA.value: ("FFF2CC", "7F6000"),
@@ -165,6 +156,8 @@ class ExcelService:
         backup_dir: Path,
         lock_timeout: float = 10.0,
         options_fallback_path: Path | None = None,
+        selectable_responsibles: list[str] | None = None,
+        selectable_participants: list[str] | None = None,
     ) -> None:
         self.excel_path = Path(excel_path)
         self.backup_dir = Path(backup_dir)
@@ -172,6 +165,8 @@ class ExcelService:
         self.options_fallback_path = (
             Path(options_fallback_path) if options_fallback_path else None
         )
+        self.selectable_responsibles = list(selectable_responsibles or [])
+        self.selectable_participants = list(selectable_participants or [])
         self.lock = FileLock(str(self.excel_path) + ".lock", timeout=lock_timeout)
 
     def initialize_from_template(self, template_path: Path) -> None:
@@ -712,7 +707,10 @@ class ExcelService:
                             if worksheet.cell(row, column).value not in (None, "")
                         }
                         result[response_name] = sorted(values, key=str.casefold)[:200]
-                    result["sorumlular"] = DEFAULT_RESPONSIBLES.copy()
+                    if self.selectable_responsibles:
+                        result["sorumlular"] = self.selectable_responsibles.copy()
+                    if self.selectable_participants:
+                        result["katilanlar"] = self.selectable_participants.copy()
                     result["oncelikler"] = [item.value for item in Priority]
                     result["statuler"] = [item.value for item in Status]
                     local_options = OptionsResponse(**result)
@@ -729,6 +727,8 @@ class ExcelService:
             fallback_path,
             self.backup_dir,
             lock_timeout=self.lock_timeout,
+            selectable_responsibles=self.selectable_responsibles,
+            selectable_participants=self.selectable_participants,
         ).get_options()
         merged: dict[str, list[str]] = {}
         for field in (
@@ -739,8 +739,10 @@ class ExcelService:
             "katilanlar",
             "etkilenen_kullanicilar",
         ):
-            if field == "sorumlular":
-                merged[field] = DEFAULT_RESPONSIBLES.copy()
+            if field == "sorumlular" and self.selectable_responsibles:
+                merged[field] = self.selectable_responsibles.copy()
+            elif field == "katilanlar" and self.selectable_participants:
+                merged[field] = self.selectable_participants.copy()
             else:
                 merged[field] = sorted(
                     set(getattr(local_options, field)) | set(getattr(fallback, field)),

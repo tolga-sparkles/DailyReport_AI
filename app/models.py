@@ -7,15 +7,10 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validat
 
 
 def canonicalize_person_name(value: str | None) -> str | None:
-    """Bilinen kısa kişi adlarını tek ve tutarlı ada dönüştürür."""
+    """Kişi adındaki gereksiz boşlukları temizler; gerçek adları yapılandırma belirler."""
     if value is None:
         return None
-    normalized = " ".join(value.split()).casefold().translate(
-        str.maketrans({"ı": "i", "ç": "c", "ö": "o", "ş": "s", "ğ": "g", "ü": "u"})
-    )
-    if normalized in {"ali", "ali bey", "ali ozturk", "ali ozturk bey"}:
-        return "ALİ ÖZTÜRK"
-    return value
+    return " ".join(value.split()) or None
 
 
 class Priority(str, Enum):

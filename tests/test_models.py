@@ -55,13 +55,13 @@ def test_gemini_response_is_validated_by_pydantic() -> None:
     )
     assert record.is_adi == "Switch Değişimi"
     assert record.oncelik.value == "Orta"
-    assert record.sorumlu == "ALİ ÖZTÜRK"
+    assert record.sorumlu == "Ali"
 
 
-def test_person_aliases_are_saved_under_one_name() -> None:
+def test_person_names_have_whitespace_normalized() -> None:
     record = make_record(sorumlu="Ali", stajyer_iup="Ali Bey")
-    assert record.sorumlu == "ALİ ÖZTÜRK"
-    assert record.stajyer_iup == "ALİ ÖZTÜRK"
+    assert record.sorumlu == "Ali"
+    assert record.stajyer_iup == "Ali Bey"
 
 
 def test_date_duration_rules() -> None:

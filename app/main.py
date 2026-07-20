@@ -108,6 +108,8 @@ def get_excel_service(
         backup_dir=settings.resolved_backup_dir / "sessions" / session_id,
         lock_timeout=settings.excel_lock_timeout,
         options_fallback_path=settings.resolved_excel_path,
+        selectable_responsibles=settings.responsible_list,
+        selectable_participants=settings.participant_list,
     )
     service.initialize_from_template(settings.resolved_excel_path)
     return service

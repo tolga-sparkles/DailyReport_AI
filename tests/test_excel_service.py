@@ -192,31 +192,25 @@ def test_empty_session_uses_template_values_for_ai_options(
         tmp_path / "backups",
         lock_timeout=1,
         options_fallback_path=workbook_path,
+        selectable_responsibles=["Example Manager", "Second Manager"],
+        selectable_participants=["Example Intern", "Second Intern"],
     )
     service.initialize_from_template(workbook_path)
     categories, work_areas = service.prompt_options()
     assert categories == ["Altyapı"]
     assert work_areas == ["Network"]
     options = service.get_options()
-    assert options.sorumlular == [
-        "AHMET YILMAZ",
-        "MEHMET DEMİR",
-        "AYŞE KAYA",
-        "ALİ ÖZTÜRK",
-        "VELİ ŞAHİN",
-        "CAN ÇELİK",
-    ]
-    assert options.katilanlar == ["Can"]
+    assert options.sorumlular == ["Example Manager", "Second Manager"]
+    assert options.katilanlar == ["Example Intern", "Second Intern"]
 
 
-def test_person_alias_is_canonicalized_in_options_and_live_table(
+def test_person_names_are_preserved_in_options_and_live_table(
     excel_service: ExcelService,
 ) -> None:
     options = excel_service.get_options()
-    assert "Ali" not in options.sorumlular
-    assert "ALİ ÖZTÜRK" in options.sorumlular
+    assert "Ali" in options.sorumlular
     live = excel_service.get_live_excel()
-    assert live.rows[0][6] == "ALİ ÖZTÜRK"
+    assert live.rows[0][6] == "Ali"
 
 
 def test_session_ids_increment_and_updates_keep_id(

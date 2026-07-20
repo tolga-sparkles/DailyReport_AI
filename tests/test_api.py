@@ -20,7 +20,7 @@ class FakeGeminiService:
     async def analyze(self, payload, categories, work_areas, **options):
         assert "Altyapı" in categories
         assert "Network" in work_areas
-        assert "ALİ ÖZTÜRK" in options["responsibles"]
+        assert "Ali" in options["responsibles"]
         assert "Can" in options["participants"]
         return GeminiWorkRecord(
             kategori="Altyapı",
@@ -28,7 +28,7 @@ class FakeGeminiService:
             is_adi="Omurga Switch Değişimi",
             aciklama="Omurga switchi değiştirilerek VLAN ayarları tamamlandı.",
             talep_eden="Bilgi İşlem",
-            sorumlu="ALİ ÖZTÜRK",
+            sorumlu="Ali",
             stajyer_iup="Can",
             etkilenen_kullanicilar="Tüm Personel",
             oncelik="Orta",
@@ -53,6 +53,18 @@ class FakeMailService:
                 "attachment_filename": attachment_filename,
             }
         )
+
+
+def test_settings_parse_private_selection_lists_without_duplicates() -> None:
+    settings = Settings(
+        _env_file=None,
+        selectable_responsibles="Example Manager, Second Manager,Example Manager",
+        selectable_participants="Example Intern, Second Intern",
+        mail_allowed_recipients="USER@example.com,user@example.com",
+    )
+    assert settings.responsible_list == ["Example Manager", "Second Manager"]
+    assert settings.participant_list == ["Example Intern", "Second Intern"]
+    assert settings.mail_recipient_list == ["user@example.com"]
 
 
 def test_analyze_endpoint_uses_mocked_gemini(excel_service) -> None:
@@ -297,6 +309,8 @@ def test_browser_sessions_use_isolated_workbooks(workbook_path, tmp_path) -> Non
         excel_file_path=workbook_path,
         backup_dir=tmp_path / "backups",
         excel_lock_timeout=1,
+        selectable_responsibles="Ali",
+        selectable_participants="Can",
     )
     app.dependency_overrides[get_settings] = lambda: settings
     try:

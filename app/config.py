@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     excel_file_path: Path = Path("./data/Gun_Sonu_Raporu_Calisma.xlsx")
     backup_dir: Path = Path("./backups")
     excel_lock_timeout: float = Field(default=10.0, ge=0.1, le=60.0)
+    selectable_responsibles: str = ""
+    selectable_participants: str = ""
     mail_sender: str = ""
     mail_allowed_recipients: str = ""
     mail_smtp_host: str = "smtp.gmail.com"
@@ -42,12 +44,29 @@ class Settings(BaseSettings):
     def resolved_backup_dir(self) -> Path:
         return self.resolve_project_path(self.backup_dir)
 
+    @staticmethod
+    def _unique_csv_values(raw_value: str) -> list[str]:
+        values: list[str] = []
+        for raw_item in raw_value.split(","):
+            item = " ".join(raw_item.split())
+            if item and item not in values:
+                values.append(item)
+        return values
+
+    @property
+    def responsible_list(self) -> list[str]:
+        return self._unique_csv_values(self.selectable_responsibles)
+
+    @property
+    def participant_list(self) -> list[str]:
+        return self._unique_csv_values(self.selectable_participants)
+
     @property
     def mail_recipient_list(self) -> list[str]:
         recipients: list[str] = []
-        for value in self.mail_allowed_recipients.split(","):
-            address = value.strip().lower()
-            if address and address not in recipients:
+        for value in self._unique_csv_values(self.mail_allowed_recipients):
+            address = value.lower()
+            if address not in recipients:
                 recipients.append(address)
         return recipients
 

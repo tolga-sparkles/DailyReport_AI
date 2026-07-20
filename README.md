@@ -128,6 +128,8 @@ Copy-Item .env.example .env
 GEMINI_API_KEY=buraya_google_ai_studio_api_anahtari
 GEMINI_MODEL=ai_studio_hesabinizda_kullanilabilen_model_kimligi
 EXCEL_FILE_PATH=./data/Gun_Sonu_Raporu_Calisma.xlsx
+SELECTABLE_RESPONSIBLES=Example Manager,Second Manager
+SELECTABLE_PARTICIPANTS=Example Intern,Second Intern
 MAIL_SENDER=gonderen@gmail.com
 MAIL_ALLOWED_RECIPIENTS=alici@example.com
 MAIL_SMTP_HOST=smtp.gmail.com
@@ -135,6 +137,10 @@ MAIL_SMTP_PORT=587
 MAIL_SMTP_USERNAME=gonderen@gmail.com
 MAIL_SMTP_APP_PASSWORD=buraya_16_haneli_gmail_uygulama_sifresi
 ```
+
+Sorumlu ve katılımcı seçimleri virgülle ayrılmış olarak yalnızca sunucudaki
+`.env` dosyasında tutulur. Bu iki ayar boş bırakılırsa uygulama Excel'de daha
+önce kullanılan kişi adlarını yedek seçenek olarak kullanır.
 
 Mail gönderimi Gmail SMTP üzerinden TLS ile yapılır. Gönderen Google hesabında
 2 Adımlı Doğrulama etkinleştirildikten sonra oluşturulan uygulama şifresi
@@ -188,7 +194,7 @@ API dokümantasyonu geliştirme sırasında `http://127.0.0.1:8000/docs` adresin
 ## Kullanım akışı
 
 1. `Bugün ne yaptınız?` alanına tek bir işi yazın.
-2. İsterseniz sorumlu ve katılımcıyı ayrıca seçin/yazın.
+2. Sorumlu ve katılımcı bilgisi varsa aynı doğal dil açıklamasında belirtin.
 3. `Yapay Zekâ ile Hazırla` düğmesine basın.
 4. Gemini'nin ürettiği kayıt doğrulanarak oturum Excel'ine otomatik yazılır.
 5. Alt bölümdeki güncel Excel tablosu yeni satırı hemen gösterir.
