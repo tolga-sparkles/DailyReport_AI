@@ -1,0 +1,89 @@
+<section id="previewSection" class="card app-card form-panel d-none">
+  <div class="card-body p-4">
+    <div class="mb-4">
+      <h2 class="h5 mb-1">Kayıt Ön İzlemesi</h2>
+      <p class="text-secondary mb-0">Alanları kontrol edin; eksik veya yanlış bilgileri düzeltebilirsiniz.</p>
+    </div>
+
+    <form id="previewForm">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="kategori" class="form-label">Kategori</label>
+          <input id="kategori" class="form-control" maxlength="200" list="kategorilerList">
+        </div>
+        <div class="col-md-6">
+          <label for="is_alani" class="form-label">İş Alanı</label>
+          <input id="is_alani" class="form-control" maxlength="200" list="isAlanlariList">
+        </div>
+        <div class="col-12">
+          <label for="is_adi" class="form-label">İş Adı</label>
+          <input id="is_adi" class="form-control" minlength="2" maxlength="300" required>
+        </div>
+        <div class="col-12">
+          <label for="aciklama" class="form-label">Açıklama</label>
+          <textarea id="aciklama" class="form-control" rows="4" minlength="2" maxlength="3000" required></textarea>
+        </div>
+        <div class="col-md-6">
+          <label for="talep_eden" class="form-label">Talep Eden</label>
+          <input id="talep_eden" class="form-control" maxlength="200" list="talepEdenlerList">
+        </div>
+        <div class="col-md-6">
+          <label for="sorumlu" class="form-label">Sorumlu</label>
+          <select id="sorumlu" class="form-select">
+            <option value="">Seçiniz</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="stajyer_iup" class="form-label">Stajyer/İUP</label>
+          <select id="stajyer_iup" class="form-select">
+            <option value="">Seçiniz</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="etkilenen_kullanicilar" class="form-label">Etkilenen Kullanıcılar</label>
+          <input id="etkilenen_kullanicilar" class="form-control" maxlength="500" list="etkilenenList">
+        </div>
+        <div class="col-md-6">
+          <label for="baslama_tarihi" class="form-label">Başlama Tarihi</label>
+          <input id="baslama_tarihi" type="date" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label for="bitis_tarihi" class="form-label">Bitiş Tarihi</label>
+          <input id="bitis_tarihi" type="date" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label for="oncelik" class="form-label">Öncelik</label>
+          <select id="oncelik" class="form-select" required>
+            <option value="Düşük">Düşük</option>
+            <option value="Orta" selected>Orta</option>
+            <option value="Yüksek">Yüksek</option>
+            <option value="Kritik">Kritik</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="statu" class="form-label">Statü</label>
+          <select id="statu" class="form-select" required>
+            <option value="Planlandı">Planlandı</option>
+            <option value="Devam Ediyor">Devam Ediyor</option>
+            <option value="Beklemede">Beklemede</option>
+            <option value="Tamamlandı">Tamamlandı</option>
+            <option value="İptal Edildi">İptal Edildi</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label for="notlar_link" class="form-label">Notlar / Link</label>
+          <textarea id="notlar_link" class="form-control" rows="2" maxlength="1000"></textarea>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-4 pt-2">
+        <button id="saveButton" type="submit" class="btn btn-success px-4">
+          <span class="button-label">Excel’e Kaydet</span>
+          <span class="spinner-border spinner-border-sm ms-2 d-none" aria-hidden="true"></span>
+        </button>
+        <button id="reanalyzeButton" type="button" class="btn btn-outline-primary">Yeniden Analiz Et</button>
+        <button id="backButton" type="button" class="btn btn-outline-secondary">Geri Dön</button>
+      </div>
+    </form>
+  </div>
+</section>
